@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-ZIP_URL=$(curl -sL https://github.com \
+ZIP_URL=$(curl -sL "https://github.com" \
   | grep -o '"browser_download_url": *"[^"]*kobrowser-kindle-[^"]*\.zip"' \
   | head -n 1 \
   | cut -d'"' -f4)
