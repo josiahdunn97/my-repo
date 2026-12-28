@@ -45,7 +45,14 @@ jobs:
           ' manifest.json > manifest.tmp && mv manifest.tmp manifest.json
 
           for pkg in kobrowser-kindle kobrowser-kobo; do
-            FILE="packages/${pkg}/versions.json"
+            DIR="packages/${pkg}"
+            FILE="${DIR}/versions.json"
+            mkdir -p "$DIR"
+
+            if [ ! -f "$FILE" ]; then
+              echo "{\"id\":\"${pkg}\",\"versions\":[]}" > "$FILE"
+            fi
+
             jq --arg v "$VER" --arg p "$PUB" --arg u "packages/${pkg}/scripts/install.sh" '
               if (.versions | map(.version) | index($v)) == null then
                 .versions = [{"version": $v, "published_at": $p, "install_url": $u}] + .versions
