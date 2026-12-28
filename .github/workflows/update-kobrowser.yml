@@ -11,14 +11,16 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Update manifest from upstream releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          DATA=$(curl -sL -H "Authorization: Bearer $GH_TOKEN" \
-            https://github.com)
+          DATA=$(curl -sL \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://github.com")
 
           TAG=$(echo "$DATA" | jq -r '.tag_name // empty')
           PUB=$(echo "$DATA" | jq -r '.published_at // empty')
