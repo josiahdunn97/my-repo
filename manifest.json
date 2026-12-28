@@ -3,7 +3,7 @@
   "repo": {
     "id": "my-repo",
     "name": "My Repo",
-    "url": "https://josiahdunn97.github.io/my-repo"
+    "url": "https://github.io"
   },
   "packages": [
     {
@@ -12,10 +12,10 @@
       "version": "0.1.5",
       "category": "utility",
       "platforms": [
-        "kindle"
+        "kindle",
+        "koreader"
       ],
       "incompatible_platforms": [
-        "kobo",
         "android",
         "host"
       ],
@@ -33,10 +33,10 @@
       "version": "0.1.5",
       "category": "utility",
       "platforms": [
-        "kobo"
+        "kobo",
+        "koreader"
       ],
       "incompatible_platforms": [
-        "kindle",
         "android",
         "host"
       ],
