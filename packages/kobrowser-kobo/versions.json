@@ -1,10 +1,52 @@
 {
-  "id": "kobrowser-kobo",
-  "versions": [
+  "releases": [
     {
-      "version": "0.1.5",
-      "published_at": "2026-12-28T10:32:26Z",
-      "install_url": "packages/kobrowser-kobo/scripts/install.sh"
+      "tag_name": "v0.1.5",
+      "name": "KOBrowser 0.1.5",
+      "assets": [
+        {
+          "name": "kobrowser-kobo-0.1.5.zip",
+          "url": "https://github.com/theoneand33/KOBrowser/releases/download/v0.1.5/kobrowser-kobo-0.1.5.zip",
+          "size": 93740905,
+          "digest": "sha256:1e7d1f4cfe007606362e808e0150bf4d3947c9b82511f86d3a54607afad42db5"
+        }
+      ]
+    },
+    {
+      "tag_name": "v0.1.4",
+      "name": "KOBrowser 0.1.4",
+      "assets": [
+        {
+          "name": "kobrowser-kobo-0.1.4.zip",
+          "url": "https://github.com/theoneand33/KOBrowser/releases/download/v0.1.4/kobrowser-kobo-0.1.4.zip",
+          "size": 93740905,
+          "digest": "sha256:d94bd23af9acc1b4d96642e18cfb0c0fd0b0950ef9351e551207a18d64fca8d4"
+        }
+      ]
+    },
+    {
+      "tag_name": "v0.1.3",
+      "name": "KOBrowser 0.1.3",
+      "assets": [
+        {
+          "name": "kobrowser-kobo-0.1.3.zip",
+          "url": "https://github.com/theoneand33/KOBrowser/releases/download/v0.1.3/kobrowser-kobo-0.1.3.zip",
+          "size": 93740955,
+          "digest": "sha256:17dadf6c05b7e1cce92869df2551e9cb5ecd8fc1026b9d29dfed4004233076f0"
+        }
+      ]
+    },
+    {
+      "tag_name": "v0.1.1",
+      "name": "KOBrowser 0.1.1",
+      "assets": [
+        {
+          "name": "kobrowser-kobo-0.1.1.zip",
+          "url": "https://github.com/theoneand33/KOBrowser/releases/download/v0.1.1/kobrowser-kobo-0.1.1.zip",
+          "size": 93740809,
+          "digest": "sha256:9c3130f0c5853f0d306c9761d321ad5620d5e195fc0814df46055f92a544ede1"
+        }
+      ]
     }
   ]
 }
