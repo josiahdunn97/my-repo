@@ -17,13 +17,19 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          DATA=$(curl -sL \
+          HOST_PREFIX="api."
+          HOST_DOMAIN="github.com"
+          REPO_PATH="repos/theoneand33/KOBrowser/releases/latest"
+          API_URL="https://${HOST_PREFIX}${HOST_DOMAIN}/${REPO_PATH}"
+
+          echo "Fetching $API_URL"
+          DATA=$(curl -fSsL \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer $GH_TOKEN" \
-            "https://github.com")
+            "$API_URL")
 
-          TAG=$(echo "$DATA" | jq -r '.[0].tag_name // empty')
-          PUB=$(echo "$DATA" | jq -r '.[0].published_at // empty')
+          TAG=$(echo "$DATA" | jq -r '.tag_name // empty')
+          PUB=$(echo "$DATA" | jq -r '.published_at // empty')
 
           if [ -z "$TAG" ]; then
             echo "Debug response: $DATA"
@@ -31,6 +37,7 @@ jobs:
           fi
 
           VER="${TAG#v}"
+          echo "Found release $TAG ($VER)"
 
           jq --arg v "$VER" --arg p "$PUB" '
             (.packages[] | select(.id == "kobrowser-kindle" or .id == "kobrowser-kobo")) |=
@@ -51,4 +58,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           git add -A
-          git diff --cached --quiet || (git commit -m "chore: bump KOBrowser version to $VER" && git push)
+          git diff --cached --quiet || (git commit -m "chore: bump KOBrowser version" && git push)
