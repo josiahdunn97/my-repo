@@ -1,0 +1,40 @@
+{
+  "schema_version": "1",
+  "repo": {
+    "id": "my-repo",
+    "name": "My Repo",
+    "url": "https://josiahdunn97.github.io/my-repo"
+  },
+  "packages": [
+    {
+      "id": "kobrowser-kindle",
+      "name": "KOBrowser (Kindle)",
+      "version": "0.0.1",
+      "category": "utility",
+      "platforms": ["kindle"],
+      "incompatible_platforms": ["kobo", "android", "host"],
+      "featured": false,
+      "published_at": "2026-03-01T12:00:00Z",
+      "source": "https://github.com",
+      "versions_url": "packages/kobrowser-kindle/versions.json",
+      "install_url": "packages/kobrowser-kindle/scripts/install.sh",
+      "uninstall_url": "packages/kobrowser-kindle/scripts/uninstall.sh",
+      "size": "170 MB"
+    },
+    {
+      "id": "kobrowser-kobo",
+      "name": "KOBrowser (Kobo)",
+      "version": "0.0.1",
+      "category": "utility",
+      "platforms": ["kobo"],
+      "incompatible_platforms": ["kindle", "android", "host"],
+      "featured": false,
+      "published_at": "2026-03-01T12:00:00Z",
+      "source": "https://github.com",
+      "versions_url": "packages/kobrowser-kobo/versions.json",
+      "install_url": "packages/kobrowser-kobo/scripts/install.sh",
+      "uninstall_url": "packages/kobrowser-kobo/scripts/uninstall.sh",
+      "size": "170 MB"
+    }
+  ]
+}
