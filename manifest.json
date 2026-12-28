@@ -9,12 +9,18 @@
     {
       "id": "kobrowser-kindle",
       "name": "KOBrowser (Kindle)",
-      "version": "0.0.1",
+      "version": "0.1.5",
       "category": "utility",
-      "platforms": ["kindle"],
-      "incompatible_platforms": ["kobo", "android", "host"],
+      "platforms": [
+        "kindle"
+      ],
+      "incompatible_platforms": [
+        "kobo",
+        "android",
+        "host"
+      ],
       "featured": false,
-      "published_at": "2026-03-01T12:00:00Z",
+      "published_at": "2026-12-28T10:32:26Z",
       "source": "https://github.com",
       "versions_url": "packages/kobrowser-kindle/versions.json",
       "install_url": "packages/kobrowser-kindle/scripts/install.sh",
@@ -24,12 +30,18 @@
     {
       "id": "kobrowser-kobo",
       "name": "KOBrowser (Kobo)",
-      "version": "0.0.1",
+      "version": "0.1.5",
       "category": "utility",
-      "platforms": ["kobo"],
-      "incompatible_platforms": ["kindle", "android", "host"],
+      "platforms": [
+        "kobo"
+      ],
+      "incompatible_platforms": [
+        "kindle",
+        "android",
+        "host"
+      ],
       "featured": false,
-      "published_at": "2026-03-01T12:00:00Z",
+      "published_at": "2026-12-28T10:32:26Z",
       "source": "https://github.com",
       "versions_url": "packages/kobrowser-kobo/versions.json",
       "install_url": "packages/kobrowser-kobo/scripts/install.sh",

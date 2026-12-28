@@ -2,6 +2,11 @@
   "id": "kobrowser-kindle",
   "versions": [
     {
+      "version": "0.1.5",
+      "published_at": "2026-12-28T10:32:26Z",
+      "install_url": "packages/kobrowser-kindle/scripts/install.sh"
+    },
+    {
       "version": "0.0.1",
       "published_at": "2026-03-01T12:00:00Z",
       "install_url": "packages/kobrowser-kindle/scripts/install.sh"
