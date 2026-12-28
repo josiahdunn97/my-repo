@@ -13,13 +13,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Update manifest from upstream releases
+      - name: Update manifest and versions.json from upstream releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           HOST_PREFIX="api."
           HOST_DOMAIN="github.com"
-          REPO_PATH="repos/theoneand33/KOBrowser/releases/latest"
+          REPO_PATH="repos/theoneand33/KOBrowser/releases"
           API_URL="https://${HOST_PREFIX}${HOST_DOMAIN}/${REPO_PATH}"
 
           echo "Fetching $API_URL"
@@ -28,8 +28,8 @@ jobs:
             -H "Authorization: Bearer $GH_TOKEN" \
             "$API_URL")
 
-          TAG=$(echo "$DATA" | jq -r '.tag_name // empty')
-          PUB=$(echo "$DATA" | jq -r '.published_at // empty')
+          TAG=$(echo "$DATA" | jq -r '.[0].tag_name // empty')
+          PUB=$(echo "$DATA" | jq -r '.[0].published_at // empty')
 
           if [ -z "$TAG" ]; then
             echo "Debug response: $DATA"
@@ -37,32 +37,52 @@ jobs:
           fi
 
           VER="${TAG#v}"
-          echo "Found release $TAG ($VER)"
+          echo "Latest release: $TAG ($VER)"
 
           jq --arg v "$VER" --arg p "$PUB" '
             (.packages[] | select(.id == "kobrowser-kindle" or .id == "kobrowser-kobo")) |=
             (.version = $v | .published_at = $p)
           ' manifest.json > manifest.tmp && mv manifest.tmp manifest.json
 
-          for pkg in kobrowser-kindle kobrowser-kobo; do
-            DIR="packages/${pkg}"
-            FILE="${DIR}/versions.json"
-            mkdir -p "$DIR"
+          mkdir -p packages/kobrowser-kindle packages/kobrowser-kobo
 
-            if [ ! -f "$FILE" ]; then
-              echo "{\"id\":\"${pkg}\",\"versions\":[]}" > "$FILE"
-            fi
+          echo "$DATA" | jq '{
+            releases: [
+              .[] | {
+                tag_name: .tag_name,
+                name: (.name // .tag_name),
+                assets: [
+                  .assets[] | select(.name | test("kobrowser-kindle-.*\\.zip$")) | {
+                    name: .name,
+                    url: .browser_download_url,
+                    size: .size,
+                    digest: (.digest // "")
+                  }
+                ]
+              } | select(.assets | length > 0)
+            ]
+          }' > packages/kobrowser-kindle/versions.json
 
-            jq --arg v "$VER" --arg p "$PUB" --arg u "packages/${pkg}/scripts/install.sh" '
-              if (.versions | map(.version) | index($v)) == null then
-                .versions = [{"version": $v, "published_at": $p, "install_url": $u}] + .versions
-              else . end
-            ' "$FILE" > "${FILE}.tmp" && mv "${FILE}.tmp" "$FILE"
-          done
+          echo "$DATA" | jq '{
+            releases: [
+              .[] | {
+                tag_name: .tag_name,
+                name: (.name // .tag_name),
+                assets: [
+                  .assets[] | select(.name | test("kobrowser-kobo-.*\\.zip$")) | {
+                    name: .name,
+                    url: .browser_download_url,
+                    size: .size,
+                    digest: (.digest // "")
+                  }
+                ]
+              } | select(.assets | length > 0)
+            ]
+          }' > packages/kobrowser-kobo/versions.json
 
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           git add -A
-          git diff --cached --quiet || (git commit -m "chore: bump KOBrowser version" && git push)
+          git diff --cached --quiet || (git commit -m "chore: sync KOBrowser releases" && git push)
