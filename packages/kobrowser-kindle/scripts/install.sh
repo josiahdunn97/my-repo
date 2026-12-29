@@ -14,11 +14,63 @@ ASSET_URL="${ZENPM_PACKAGE_ASSET_URL:-}"
 ASSET_NAME="${ZENPM_PACKAGE_SOURCE_ASSET:-}"
 EXPECTED_SIZE="${ZENPM_PACKAGE_ASSET_SIZE:-}"
 
+TMP_DIR=$(mktemp -d "$ROOT/.kobrowser-install.XXXXXX")
+VERSIONS_URL="https://josiahdunn97.github.io/my-repo/packages/kobrowser-kindle/versions.json"
+
+# ZenPM treats packages with a source repository as source packages and does
+# not export the selected release URL. Resolve the newest Kindle ZIP from the
+# repository's versions.json when those asset variables are absent.
 if [ -z "$ASSET_URL" ] || [ -z "$ASSET_NAME" ]; then
-  echo "Error: ZenPM did not provide the selected KOBrowser release asset."
-  echo "Asset URL: $ASSET_URL"
-  echo "Asset name: $ASSET_NAME"
-  exit 1
+  echo "Resolving the KOBrowser Kindle release asset"
+  curl -fLsS --retry 2 --connect-timeout 20 -o "$TMP_DIR/versions.json" "$VERSIONS_URL"
+
+  ASSET_RECORD=$(awk -v wanted="$ASSET_NAME" '
+    function unquote(line) {
+      sub(/^.*:[[:space:]]*"/, "", line)
+      sub(/".*$/, "", line)
+      return line
+    }
+    /"name"[[:space:]]*:/ {
+      value=unquote($0)
+      if (value ~ /^kobrowser-kindle-[^"]+\.zip$/) {
+        candidate=value
+        url=""
+        size=""
+        digest=""
+      }
+    }
+    candidate != "" && /"url"[[:space:]]*:/ {
+      url=unquote($0)
+    }
+    candidate != "" && /"size"[[:space:]]*:/ {
+      value=$0
+      sub(/^.*:[[:space:]]*/, "", value)
+      sub(/[,[:space:]]*$/, "", value)
+      size=value
+    }
+    candidate != "" && /"digest"[[:space:]]*:/ {
+      digest=unquote($0)
+      sub(/^sha256:/, "", digest)
+      if ((wanted == "" || wanted == candidate) && url != "" && size != "" && digest != "") {
+        printf "%s\t%s\t%s\t%s\n", candidate, url, size, digest
+        exit
+      }
+      candidate=""
+    }
+  ' "$TMP_DIR/versions.json")
+
+  if [ -z "$ASSET_RECORD" ]; then
+    echo "Error: no matching KOBrowser Kindle ZIP was found in versions.json."
+    exit 1
+  fi
+
+  set -- $ASSET_RECORD
+  ASSET_NAME=$1
+  ASSET_URL=$2
+  EXPECTED_SIZE=$3
+  EXPECTED_SHA=$4
+else
+  EXPECTED_SHA=""
 fi
 
 case "$ASSET_NAME" in
@@ -37,7 +89,6 @@ case "$ASSET_URL" in
     ;;
 esac
 
-TMP_DIR=$(mktemp -d "$ROOT/.kobrowser-install.XXXXXX")
 ZIP="$TMP_DIR/$ASSET_NAME"
 STAGE="$TMP_DIR/extracted"
 
@@ -57,25 +108,27 @@ if [ -n "$EXPECTED_SIZE" ]; then
   fi
 fi
 
-# Verify the archive against the SHA-256 published in this repository's
-# versions.json for the exact asset selected by ZenPM.
-VERSIONS_URL="https://josiahdunn97.github.io/my-repo/packages/kobrowser-kindle/versions.json"
-curl -fLsS --retry 2 --connect-timeout 20 -o "$TMP_DIR/versions.json" "$VERSIONS_URL"
-EXPECTED_SHA=$(awk -v wanted="$ASSET_NAME" '
-  /"name"[[:space:]]*:/ {
-    line=$0
-    sub(/^.*"name"[[:space:]]*:[[:space:]]*"/, "", line)
-    sub(/".*$/, "", line)
-    in_asset=(line == wanted)
-  }
-  in_asset && /"digest"[[:space:]]*:/ {
-    line=$0
-    sub(/^.*"sha256:/, "", line)
-    sub(/".*$/, "", line)
-    print line
-    exit
-  }
-' "$TMP_DIR/versions.json")
+# Resolve the published checksum if ZenPM supplied the URL directly.
+if [ -z "$EXPECTED_SHA" ]; then
+  curl -fLsS --retry 2 --connect-timeout 20 -o "$TMP_DIR/versions.json" "$VERSIONS_URL"
+  EXPECTED_SHA=$(awk -v wanted="$ASSET_NAME" '
+    function unquote(line) {
+      sub(/^.*:[[:space:]]*"/, "", line)
+      sub(/".*$/, "", line)
+      return line
+    }
+    /"name"[[:space:]]*:/ {
+      value=unquote($0)
+      in_asset=(value == wanted)
+    }
+    in_asset && /"digest"[[:space:]]*:/ {
+      value=unquote($0)
+      sub(/^sha256:/, "", value)
+      print value
+      exit
+    }
+  ' "$TMP_DIR/versions.json")
+fi
 
 if [ -z "$EXPECTED_SHA" ]; then
   echo "Error: no SHA-256 digest found for $ASSET_NAME in versions.json."
