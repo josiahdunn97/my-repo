@@ -22,7 +22,7 @@ VERSIONS_URL="https://josiahdunn97.github.io/my-repo/packages/kobrowser-kindle/v
 # repository's versions.json when those asset variables are absent.
 if [ -z "$ASSET_URL" ] || [ -z "$ASSET_NAME" ]; then
   echo "Resolving the KOBrowser Kindle release asset"
-  curl -fLsS --retry 2 --connect-timeout 20 -o "$TMP_DIR/versions.json" "$VERSIONS_URL"
+  curl -fLsS -o "$TMP_DIR/versions.json" "$VERSIONS_URL"
 
   ASSET_RECORD=$(awk -v wanted="$ASSET_NAME" '
     function unquote(line) {
@@ -93,7 +93,7 @@ ZIP="$TMP_DIR/$ASSET_NAME"
 STAGE="$TMP_DIR/extracted"
 
 echo "Downloading $ASSET_NAME"
-curl -fLsS --retry 2 --connect-timeout 20 -o "$ZIP" "$ASSET_URL"
+curl -fLsS -o "$ZIP" "$ASSET_URL"
 
 if [ ! -s "$ZIP" ]; then
   echo "Error: downloaded archive is empty."
@@ -110,7 +110,7 @@ fi
 
 # Resolve the published checksum if ZenPM supplied the URL directly.
 if [ -z "$EXPECTED_SHA" ]; then
-  curl -fLsS --retry 2 --connect-timeout 20 -o "$TMP_DIR/versions.json" "$VERSIONS_URL"
+  curl -fLsS -o "$TMP_DIR/versions.json" "$VERSIONS_URL"
   EXPECTED_SHA=$(awk -v wanted="$ASSET_NAME" '
     function unquote(line) {
       sub(/^.*:[[:space:]]*"/, "", line)
