@@ -57,6 +57,48 @@ if [ -n "$EXPECTED_SIZE" ]; then
   fi
 fi
 
+# Verify the archive against the SHA-256 published in this repository's
+# versions.json for the exact asset selected by ZenPM.
+VERSIONS_URL="https://josiahdunn97.github.io/my-repo/packages/kobrowser-kindle/versions.json"
+curl -fLsS --retry 2 --connect-timeout 20 -o "$TMP_DIR/versions.json" "$VERSIONS_URL"
+EXPECTED_SHA=$(awk -v wanted="$ASSET_NAME" '
+  /"name"[[:space:]]*:/ {
+    line=$0
+    sub(/^.*"name"[[:space:]]*:[[:space:]]*"/, "", line)
+    sub(/".*$/, "", line)
+    in_asset=(line == wanted)
+  }
+  in_asset && /"digest"[[:space:]]*:/ {
+    line=$0
+    sub(/^.*"sha256:/, "", line)
+    sub(/".*$/, "", line)
+    print line
+    exit
+  }
+' "$TMP_DIR/versions.json")
+
+if [ -z "$EXPECTED_SHA" ]; then
+  echo "Error: no SHA-256 digest found for $ASSET_NAME in versions.json."
+  exit 1
+fi
+
+if command -v sha256sum >/dev/null 2>&1; then
+  ACTUAL_SHA=$(sha256sum "$ZIP" | awk '{print $1}')
+elif command -v shasum >/dev/null 2>&1; then
+  ACTUAL_SHA=$(shasum -a 256 "$ZIP" | awk '{print $1}')
+elif command -v openssl >/dev/null 2>&1; then
+  ACTUAL_SHA=$(openssl dgst -sha256 "$ZIP" | awk '{print $NF}')
+else
+  echo "Error: no SHA-256 utility is available on this Kindle."
+  exit 1
+fi
+
+if [ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]; then
+  echo "Error: SHA-256 verification failed for $ASSET_NAME."
+  exit 1
+fi
+
+echo "SHA-256 verified."
 echo "Checking ZIP integrity"
 unzip -tq "$ZIP"
 
