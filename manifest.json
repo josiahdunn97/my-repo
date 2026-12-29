@@ -3,7 +3,7 @@
   "repo": {
     "id": "my-repo",
     "name": "My Repo",
-    "url": "https://github.io"
+    "url": "https://josiahdunn97.github.io/my-repo/"
   },
   "packages": [
     {
@@ -21,7 +21,7 @@
       ],
       "featured": false,
       "published_at": "2026-12-28T21:39:01Z",
-      "source": "https://github.com",
+      "source": "https://github.com/theoneand33/KOBrowser",
       "versions_url": "packages/kobrowser-kindle/versions.json",
       "install_url": "packages/kobrowser-kindle/scripts/install.sh",
       "uninstall_url": "packages/kobrowser-kindle/scripts/uninstall.sh",
@@ -42,7 +42,7 @@
       ],
       "featured": false,
       "published_at": "2026-12-28T21:39:01Z",
-      "source": "https://github.com",
+      "source": "https://github.com/theoneand33/KOBrowser",
       "versions_url": "packages/kobrowser-kobo/versions.json",
       "install_url": "packages/kobrowser-kobo/scripts/install.sh",
       "uninstall_url": "packages/kobrowser-kobo/scripts/uninstall.sh",
