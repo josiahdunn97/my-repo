@@ -27,11 +27,12 @@
       "size": "170 MB"
     },
     {
-      "id": "kobrowser-kobo",
-      "name": "KOBrowser (Kobo)",
-      "version": "0.1.7",
-      "category": "utility",
+      "id": "absclient",
+      "name": "Audiobookshelf Client",
+      "version": "1.0.0",
+      "category": "audiobook",
       "platforms": [
+        "kindle",
         "kobo",
         "koreader"
       ],
@@ -40,12 +41,12 @@
         "host"
       ],
       "featured": false,
-      "published_at": "2026-12-28T21:39:01Z",
-      "source": "https://github.com/theoneand33/KOBrowser",
-      "versions_url": "packages/kobrowser-kobo/versions.json",
-      "install_url": "packages/kobrowser-kobo/scripts/install.sh",
-      "uninstall_url": "packages/kobrowser-kobo/scripts/uninstall.sh",
-      "size": "170 MB"
+      "published_at": "2026-12-21T23:34:00Z",
+      "source": "https://github.com/josiahdunn97/absclient.koplugin",
+      "versions_url": "packages/absclient/versions.json",
+      "install_url": "packages/absclient/scripts/install.sh",
+      "uninstall_url": "packages/absclient/scripts/uninstall.sh",
+      "size": "61 KB"
     }
   ]
 }
