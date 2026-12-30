@@ -29,7 +29,7 @@
     {
       "id": "absclient",
       "name": "Audiobookshelf Client",
-      "version": "1.0.0",
+      "version": "V1.0.0.kindle",
       "category": "audiobook",
       "platforms": [
         "kindle",
@@ -41,7 +41,7 @@
         "host"
       ],
       "featured": false,
-      "published_at": "2026-12-21T23:34:00Z",
+      "published_at": "2026-12-16T22:20:10Z",
       "source": "https://github.com/josiahdunn97/absclient.koplugin",
       "versions_url": "packages/absclient/versions.json",
       "install_url": "packages/absclient/scripts/install.sh",
