@@ -1,6 +1,54 @@
 {
   "releases": [
     {
+      "tag_name": "v0.1.11",
+      "name": "KOBrowser 0.1.11",
+      "assets": [
+        {
+          "name": "kobrowser-kobo-0.1.11.zip",
+          "url": "https://github.com/theoneand33/KOBrowser/releases/download/v0.1.11/kobrowser-kobo-0.1.11.zip",
+          "size": 93763979,
+          "digest": "sha256:59592476a8ee15ba515910b6f68f8851f9c6bb5d3a33ed868f38a488b106022e"
+        }
+      ]
+    },
+    {
+      "tag_name": "v0.1.10",
+      "name": "KOBrowser 0.1.10",
+      "assets": [
+        {
+          "name": "kobrowser-kobo-0.1.10.zip",
+          "url": "https://github.com/theoneand33/KOBrowser/releases/download/v0.1.10/kobrowser-kobo-0.1.10.zip",
+          "size": 93746060,
+          "digest": "sha256:a53473d767f9360be094606f083574dc1215baa60086403b0fe4aad963aaa163"
+        }
+      ]
+    },
+    {
+      "tag_name": "v0.1.9",
+      "name": "KOBrowser 0.1.9",
+      "assets": [
+        {
+          "name": "kobrowser-kobo-0.1.9.zip",
+          "url": "https://github.com/theoneand33/KOBrowser/releases/download/v0.1.9/kobrowser-kobo-0.1.9.zip",
+          "size": 93745516,
+          "digest": "sha256:440b5ea3c155ea2c9f011735581eb92ae9038f442f4a2c40d8ef2312f5175483"
+        }
+      ]
+    },
+    {
+      "tag_name": "v0.1.8",
+      "name": "KOBrowser 0.1.8",
+      "assets": [
+        {
+          "name": "kobrowser-kobo-0.1.8.zip",
+          "url": "https://github.com/theoneand33/KOBrowser/releases/download/v0.1.8/kobrowser-kobo-0.1.8.zip",
+          "size": 93745412,
+          "digest": "sha256:0c72292ac44d07e5c477b006ee66ff06b1d3fc6c23f15dd0a29180159d0ac3c0"
+        }
+      ]
+    },
+    {
       "tag_name": "v0.1.7",
       "name": "KOBrowser 0.1.7",
       "assets": [
