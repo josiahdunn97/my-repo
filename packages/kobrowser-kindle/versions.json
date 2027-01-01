@@ -1,6 +1,18 @@
 {
   "releases": [
     {
+      "tag_name": "v0.1.13",
+      "name": "KOBrowser 0.1.13",
+      "assets": [
+        {
+          "name": "kobrowser-kindle-0.1.13.zip",
+          "url": "https://github.com/theoneand33/KOBrowser/releases/download/v0.1.13/kobrowser-kindle-0.1.13.zip",
+          "size": 94576083,
+          "digest": "sha256:1ac13c7d2d473431b0308f3d2e3a6b73bf42e26db96c9299eb5e90b595ff5c5e"
+        }
+      ]
+    },
+    {
       "tag_name": "v0.1.12",
       "name": "KOBrowser 0.1.12",
       "assets": [
