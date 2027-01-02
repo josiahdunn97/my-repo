@@ -9,7 +9,7 @@
     {
       "id": "kobrowser-kindle",
       "name": "KOBrowser (Kindle)",
-      "version": "0.1.13",
+      "version": "0.1.14",
       "category": "utility",
       "platforms": [
         "kindle"
@@ -19,7 +19,7 @@
         "host"
       ],
       "featured": false,
-      "published_at": "2027-01-01T00:44:27Z",
+      "published_at": "2027-01-01T21:58:21Z",
       "source": "https://github.com/theoneand33/KOBrowser",
       "versions_url": "packages/kobrowser-kindle/versions.json",
       "install_url": "packages/kobrowser-kindle/scripts/install.sh",
